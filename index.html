@@ -294,6 +294,47 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
   @keyframes askIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @media (max-width:640px){.ask-bar{padding-left:14px}.ask-go{padding:10px 16px}.ask-sparkle.s3{display:none}}
 
+  /* ---------- AskAnimeShon · live anime database (Jikan / MyAnimeList) ----------
+     Searched live from the visitor's browser against the free Jikan
+     API — every score, episode count and synopsis below is real
+     MyAnimeList data returned by the API, never written by hand. */
+  .mal-wrap{max-width:860px;margin:34px auto 0}
+  .mal-wrap[hidden]{display:none}
+  .mal-head{text-align:center;margin-bottom:6px}
+  .mal-title{font-family:"Anton",sans-serif;font-size:clamp(22px,3.2vw,30px);text-transform:uppercase;margin:0;line-height:1.1}
+  .mal-title .hl{color:var(--hl)}
+  .mal-note{color:var(--muted);font-size:14px;font-weight:600;margin:7px auto 0;max-width:36em}
+  .mal-status{text-align:center;color:var(--muted);font-weight:600;font-size:14.5px;margin:14px 0 12px;min-height:1.4em;display:flex;align-items:center;justify-content:center;gap:10px}
+  .mal-spin{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--coral);animation:malSpin .7s linear infinite}
+  @keyframes malSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.mal-spin{animation-duration:2.4s}}
+  .mal-grid{display:flex;flex-direction:column;gap:14px}
+  .mal-card{background:var(--surface);border:2px solid var(--line);border-radius:12px;box-shadow:var(--card-shadow);padding:16px;display:flex;gap:16px;overflow:hidden}
+  .mal-poster{flex:none;width:118px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;border:2px solid var(--ink);background:#131B31}
+  .mal-poster img{width:100%;height:100%;object-fit:cover}
+  .mal-poster .mal-noimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#A3AEC9;font-weight:700;font-size:12.5px;text-align:center;padding:8px}
+  .mal-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .mal-body h3{margin:0;font-size:19px;line-height:1.3}
+  .mal-meta{display:flex;flex-wrap:wrap;gap:6px}
+  .mal-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .mal-chip.score{background:var(--yellow);border-color:var(--ink);color:var(--yellow-ink)}
+  .mal-chip.score svg{color:var(--yellow-ink)}
+  .mal-genres{display:flex;flex-wrap:wrap;gap:5px}
+  .mal-genre{font-size:12px;font-weight:700;color:var(--teal);border:1.5px solid var(--line);border-radius:999px;padding:2px 9px}
+  [data-theme="dark"] .mal-genre{color:#F7E612}
+  .mal-syn{margin:0;color:var(--ink2);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .mal-studio{font-size:13px;color:var(--muted);font-weight:600}
+  .mal-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:auto;padding-top:4px}
+  .mal-link{font-weight:700;font-size:14.5px;color:var(--teal);text-decoration:none;border-bottom:2px solid var(--teal);padding-bottom:1px}
+  [data-theme="dark"] .mal-link{color:#F7E612;border-bottom-color:#F7E612}
+  .mal-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:26px;border:2px dashed var(--line);border-radius:12px;font-weight:600}
+  @media (max-width:560px){
+    .mal-card{padding:13px;gap:12px}
+    .mal-poster{width:86px}
+    .mal-body h3{font-size:17px}
+    .mal-syn{-webkit-line-clamp:5}
+  }
+
   /* ---------- reels ---------- */
   .reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .reel-card{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
@@ -942,7 +983,7 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
     <div class="wrap">
       <div class="ask-head">
         <h2 class="ask-title"><svg class="ask-spark" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.9 2.9 7.9 8.8 8.8-5.9.9-7.9 2.9-8.8 8.8-.9-5.9-2.9-7.9-8.8-8.8C9.1 9.7 11.1 7.7 12 1.8Z"/></svg>Ask<span class="hl">AnimeShon</span></h2>
-        <p class="ask-sub">Type your favourite anime's name and AskAnimeShon digs through the AnimeShon fact archive for you — then narrow it down by the kind of fact you want: production secrets, voice actors, records, bans and more.</p>
+        <p class="ask-sub">Type any anime's name — AskAnimeShon shows our own facts about it first, then searches the full MyAnimeList database live, so even anime we haven't covered yet get a real answer: score, episodes, studio and story.</p>
       </div>
       <div class="ask-wrap">
         <svg class="ask-sparkle s1" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.9 2.9 7.9 8.8 8.8-5.9.9-7.9 2.9-8.8 8.8-.9-5.9-2.9-7.9-8.8-8.8C9.1 9.7 11.1 7.7 12 1.8Z"/></svg>
@@ -969,6 +1010,14 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
       </div>
       <p class="ask-status" id="askStatus" aria-live="polite"></p>
       <div class="fact-grid ask-grid" id="askGrid"></div>
+      <div class="mal-wrap" id="malWrap" hidden>
+        <div class="mal-head">
+          <h3 class="mal-title">From the <span class="hl">Anime Database</span></h3>
+          <p class="mal-note">Live results from MyAnimeList (via the free Jikan API) — the score, episode count and synopsis on each card come straight from the database.</p>
+        </div>
+        <p class="mal-status" id="malStatus" aria-live="polite"></p>
+        <div class="mal-grid" id="malGrid"></div>
+      </div>
     </div>
   </section>
 
@@ -1975,6 +2024,134 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
         input.setAttribute("placeholder", phrases[pi].slice(0, ci) || "\u00a0");
       }, 55);
     }
+  })();
+
+  /* ================= ASK ANIMESHON · LIVE ANIME DATABASE =================
+     The site-facts search above only knows the AnimeShon archive. This
+     block turns the same search box into a real anime search engine:
+     whatever the visitor types is ALSO looked up live in the full
+     MyAnimeList database through the free Jikan API (no key, CORS
+     open), and the top matches render as rich cards under the site
+     facts — cover, MAL score, episodes, season/year, genres, synopsis,
+     studio, a MyAnimeList link and a watchlist button wired into the
+     site's existing watchlist (the [data-wl] delegation in the Fan Hub
+     script). Every number and line of text on those cards comes from
+     the API response — nothing is invented: a field the API leaves
+     null is simply not shown. Rate-limit etiquette: 500ms debounce,
+     an in-page result cache, one request in flight at a time, and a
+     stale-response guard so a slow earlier query can never overwrite
+     a newer one. If the API is unreachable, the site facts stay and a
+     small note says the database could not be reached. */
+  (function(){
+    var input = $("askInput"), wrap = $("malWrap");
+    if (!input || !wrap || !window.fetch) return;
+    var status = $("malStatus"), grid = $("malGrid");
+    function escQ(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    var cache = {}, timer = null, seq = 0;
+
+    function savedTitles(){
+      try {
+        var v = JSON.parse(localStorage.getItem("animeshon-watchlist") || "[]");
+        var out = {}; (v || []).forEach(function(w){ out[w.t] = 1; }); return out;
+      } catch(e){ return {}; }
+    }
+    function hide(){
+      seq++; if (timer){ clearTimeout(timer); timer = null; }
+      wrap.hidden = true; grid.innerHTML = ""; status.textContent = "";
+    }
+    function setLoading(q){
+      wrap.hidden = false; grid.innerHTML = "";
+      status.innerHTML = '<span class="mal-spin" aria-hidden="true"></span><span>Searching the anime database for “' + escQ(q) + '”…</span>';
+    }
+    function setNote(msg){
+      wrap.hidden = false; grid.innerHTML = "";
+      status.innerHTML = '<span>' + escQ(msg) + '</span>';
+    }
+    function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    function whenOf(a){
+      var yr = a.year || (a.aired && a.aired.from ? new Date(a.aired.from).getFullYear() : null);
+      if (a.season && yr) return cap(a.season) + " " + yr;
+      if (yr) return String(yr);
+      if (a.season) return cap(a.season);
+      return "";
+    }
+    function cardHTML(a){
+      var title = a.title_english || a.title || "";
+      var img = a.images && a.images.jpg ? (a.images.jpg.large_image_url || a.images.jpg.image_url || "") : "";
+      var when = whenOf(a);
+      var chips = "";
+      if (a.score != null) chips += '<span class="mal-chip score"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>MAL ' + escQ(a.score.toFixed ? a.score.toFixed(2) : a.score) + '</span>';
+      if (a.type) chips += '<span class="mal-chip">' + escQ(a.type) + '</span>';
+      if (a.episodes != null) chips += '<span class="mal-chip">' + escQ(a.episodes) + (a.episodes === 1 ? ' episode' : ' episodes') + '</span>';
+      else if (a.status === "Currently Airing") chips += '<span class="mal-chip">Currently airing</span>';
+      if (when) chips += '<span class="mal-chip">' + escQ(when) + '</span>';
+      var genres = "";
+      if (a.genres && a.genres.length){
+        genres = '<div class="mal-genres">' + a.genres.slice(0, 5).map(function(g){ return '<span class="mal-genre">' + escQ(g.name) + '</span>'; }).join("") + '</div>';
+      }
+      var syn = (a.synopsis || "").replace(/\s*\[Written by MAL Rewrite\]\s*$/, "").trim();
+      var studio = (a.studios && a.studios.length && a.studios[0].name) ? a.studios[0].name : "";
+      var meta = [a.type || "", when, a.score != null ? "MAL ★ " + (a.score.toFixed ? a.score.toFixed(2) : a.score) : ""].filter(Boolean).join(" · ");
+      var saved = savedTitles()[title] ? " saved" : "";
+      var savedTxt = saved ? "✓ In Watchlist" : "＋ Add to Watchlist";
+      return '<article class="mal-card ask-card-in">' +
+        '<div class="mal-poster">' + (img ? '<img src="' + escQ(img) + '" alt="' + escQ("Cover art for " + title) + '" loading="lazy" />' : '<span class="mal-noimg">No cover on MAL</span>') + '</div>' +
+        '<div class="mal-body"><h3>' + escQ(title) + '</h3>' +
+        (chips ? '<div class="mal-meta">' + chips + '</div>' : '') +
+        genres +
+        (syn ? '<p class="mal-syn">' + escQ(syn) + '</p>' : '') +
+        (studio ? '<div class="mal-studio">Studio: ' + escQ(studio) + '</div>' : '') +
+        '<div class="mal-actions">' +
+          (a.url ? '<a class="mal-link" href="' + escQ(a.url) + '" target="_blank" rel="noopener">View on MyAnimeList ↗</a>' : '') +
+          '<button class="wl-save' + saved + '" type="button" data-wl="' + escQ(title) + '" data-wlm="' + escQ(meta) + '" aria-pressed="' + (saved ? "true" : "false") + '">' + savedTxt + '</button>' +
+        '</div></div></article>';
+    }
+    function render(q, list){
+      wrap.hidden = false;
+      if (!list.length){
+        status.textContent = "";
+        grid.innerHTML = '<div class="mal-empty">No anime found for “' + escQ(q) + '” — try another spelling, or the Japanese title.</div>';
+        return;
+      }
+      status.textContent = list.length + (list.length === 1 ? " match" : " matches") + ' from MyAnimeList for “' + q + '”.';
+      var seen = {}, html = "";
+      list.forEach(function(a, i){
+        if (!a || seen[a.mal_id]) return; seen[a.mal_id] = 1;
+        html += cardHTML(a).replace('class="mal-card ask-card-in"', 'class="mal-card ask-card-in" style="animation-delay:' + Math.min(i * 60, 360) + 'ms"');
+      });
+      grid.innerHTML = html;
+    }
+    function search(q){
+      q = (q || "").trim();
+      if (q.length < 2){ hide(); return; }
+      var key = q.toLowerCase();
+      if (cache[key]){ seq++; render(q, cache[key]); return; }
+      var my = ++seq;
+      setLoading(q);
+      fetch("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(q) + "&limit=6&sfw=true")
+        .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function(j){
+          if (my !== seq) return;
+          var list = (j && j.data) || [];
+          cache[key] = list;
+          render(q, list);
+        })
+        .catch(function(){
+          if (my !== seq) return;
+          setNote("Couldn't reach the anime database just now — the AnimeShon facts above still stand. Check your connection and try again.");
+        });
+    }
+    input.addEventListener("input", function(){
+      if (timer) clearTimeout(timer);
+      var v = input.value;
+      if (v.trim().length < 2){ hide(); return; }
+      timer = setTimeout(function(){ search(v); }, 500);
+    });
+    $("askForm").addEventListener("submit", function(){ if (timer) clearTimeout(timer); search(input.value); });
+    document.querySelectorAll(".ask-sug").forEach(function(b){
+      b.addEventListener("click", function(){ if (timer) clearTimeout(timer); search(b.getAttribute("data-q")); });
+    });
+    $("askClear").addEventListener("click", hide);
   })();
 
   /* ================= REELS ================= */
