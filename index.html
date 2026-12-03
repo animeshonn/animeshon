@@ -335,6 +335,28 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
     .mal-syn{-webkit-line-clamp:5}
   }
 
+  /* ---------- AskAnimeShon · AI answer ----------
+     The same search box also asks the AnimeShon AI (a server-side
+     Gemini proxy — the API key lives on the server, never in this
+     page). The answer renders in the card below; while the request
+     is in flight the card shows a loading row, and any failure swaps
+     in a friendly note instead of breaking the page. */
+  .ai-wrap{max-width:860px;margin:26px auto 0}
+  .ai-wrap[hidden]{display:none}
+  .ai-card{background:var(--surface);border:2px solid var(--line);border-top:5px solid var(--coral);border-radius:12px;box-shadow:var(--card-shadow);padding:18px 20px}
+  .ai-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .ai-badge{display:inline-flex;align-items:center;gap:7px;background:var(--coral);color:#fff;font-family:"Anton",sans-serif;font-size:13px;letter-spacing:1.4px;padding:7px 12px;border-radius:6px;line-height:1}
+  .ai-badge svg{color:var(--yellow);flex:none}
+  .ai-q{margin:0 0 8px;font-weight:700;color:var(--ink);font-size:15.5px}
+  .ai-body{color:var(--ink2);font-size:16px;line-height:1.6}
+  .ai-body.is-loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600}
+  .ai-spin{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--coral);animation:malSpin .7s linear infinite}
+  @media (prefers-reduced-motion: reduce){.ai-spin{animation-duration:2.4s}}
+  .ai-answer{margin:0;white-space:pre-line}
+  .ai-error{margin:0;font-weight:600}
+  .ai-foot{margin:14px 0 0;padding-top:10px;border-top:1.5px solid var(--line);font-size:13px;color:var(--muted);font-weight:600}
+  @media (max-width:560px){.ai-card{padding:15px 16px}}
+
   /* ---------- reels ---------- */
   .reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .reel-card{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
@@ -966,7 +988,7 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
       </div>
       <div class="stats" aria-label="AnimeShon in numbers">
         <div class="stat"><div class="num">59</div><div class="lbl">Reels live on Facebook</div></div>
-        <div class="stat"><div class="num">35</div><div class="lbl">Shorts live on YouTube</div></div>
+        <div class="stat"><div class="num">37</div><div class="lbl">Shorts live on YouTube</div></div>
         <div class="stat"><div class="num">3,414</div><div class="lbl">Views in the last 28 days</div></div>
         <div class="stat"><div class="num">4×</div><div class="lbl">New posts every day</div></div>
       </div>
@@ -983,7 +1005,7 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
     <div class="wrap">
       <div class="ask-head">
         <h2 class="ask-title"><svg class="ask-spark" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.9 2.9 7.9 8.8 8.8-5.9.9-7.9 2.9-8.8 8.8-.9-5.9-2.9-7.9-8.8-8.8C9.1 9.7 11.1 7.7 12 1.8Z"/></svg>Ask<span class="hl">AnimeShon</span></h2>
-        <p class="ask-sub">Type any anime's name — AskAnimeShon shows our own facts about it first, then searches the full MyAnimeList database live, so even anime we haven't covered yet get a real answer: score, episodes, studio and story.</p>
+        <p class="ask-sub">Type any anime's name — AskAnimeShon shows our own facts about it first, then searches the full MyAnimeList database live, so even anime we haven't covered yet get a real answer: score, episodes, studio and story. Ask a full question and our AI answers it too — any anime, not just the ones we've covered.</p>
       </div>
       <div class="ask-wrap">
         <svg class="ask-sparkle s1" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.9 2.9 7.9 8.8 8.8-5.9.9-7.9 2.9-8.8 8.8-.9-5.9-2.9-7.9-8.8-8.8C9.1 9.7 11.1 7.7 12 1.8Z"/></svg>
@@ -1010,6 +1032,16 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
       </div>
       <p class="ask-status" id="askStatus" aria-live="polite"></p>
       <div class="fact-grid ask-grid" id="askGrid"></div>
+      <div class="ai-wrap" id="aiWrap" hidden>
+        <div class="ai-card ask-card-in">
+          <div class="ai-head">
+            <span class="ai-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c.9 5.9 2.9 7.9 8.8 8.8-5.9.9-7.9 2.9-8.8 8.8-.9-5.9-2.9-7.9-8.8-8.8C9.1 9.7 11.1 7.7 12 1.8Z"/></svg>Ask the AI</span>
+          </div>
+          <p class="ai-q" id="aiQ"></p>
+          <div class="ai-body" id="aiBody" aria-live="polite"></div>
+          <p class="ai-foot">AI-generated answer — it can make mistakes, so double-check the details that matter to you.</p>
+        </div>
+      </div>
       <div class="mal-wrap" id="malWrap" hidden>
         <div class="mal-head">
           <h3 class="mal-title">From the <span class="hl">Anime Database</span></h3>
@@ -2152,6 +2184,67 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
       b.addEventListener("click", function(){ if (timer) clearTimeout(timer); search(b.getAttribute("data-q")); });
     });
     $("askClear").addEventListener("click", hide);
+  })();
+
+  /* ================= ASK ANIMESHON · AI ANSWER =================
+     Alongside the site facts and the MyAnimeList lookup, the same
+     search also goes to the AnimeShon AI: a small server-side proxy
+     (Vercel) that holds the Gemini API key — no key ever appears in
+     this page. It answers ANY anime question in English, in under
+     120 words, so visitors are no longer limited to the site's own
+     fact pool. It fires on search submit and on the popular-search
+     chips (not on every keystroke, to keep requests deliberate),
+     shows a loading state while waiting, and on any failure swaps
+     in a friendly note — the facts and database results above are
+     never touched. A sequence guard keeps a slow earlier answer
+     from overwriting a newer question. */
+  (function(){
+    var input = $("askInput"), wrap = $("aiWrap");
+    if (!input || !wrap || !window.fetch) return;
+    var qEl = $("aiQ"), body = $("aiBody");
+    var seq = 0, lastQ = "";
+    function escA(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function hideAI(){
+      seq++; lastQ = "";
+      wrap.hidden = true; qEl.textContent = ""; body.innerHTML = ""; body.classList.remove("is-loading");
+    }
+    function askAI(q){
+      q = (q || "").trim();
+      if (q.length < 2){ hideAI(); return; }
+      if (q === lastQ && !wrap.hidden) return;
+      lastQ = q;
+      var my = ++seq;
+      wrap.hidden = false;
+      qEl.textContent = "You asked: \u201C" + q + "\u201D";
+      body.classList.add("is-loading");
+      body.innerHTML = '<span class="ai-spin" aria-hidden="true"></span><span>The AI is thinking\u2026</span>';
+      fetch("https://animeshon-ai-anime-shon.vercel.app/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q })
+      })
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(j){
+        if (my !== seq) return;
+        var ans = j && typeof j.answer === "string" ? j.answer.trim() : "";
+        body.classList.remove("is-loading");
+        if (!ans){
+          body.innerHTML = '<p class="ai-error">The AI didn\u2019t come back with an answer that time \u2014 try asking again, maybe with a little more detail.</p>';
+          return;
+        }
+        body.innerHTML = '<p class="ai-answer">' + escA(ans) + '</p>';
+      })
+      .catch(function(){
+        if (my !== seq) return;
+        body.classList.remove("is-loading");
+        body.innerHTML = '<p class="ai-error">The AI couldn\u2019t answer just now \u2014 please check your connection and try asking again. The facts and database results on this page still stand.</p>';
+      });
+    }
+    $("askForm").addEventListener("submit", function(){ askAI(input.value); });
+    document.querySelectorAll(".ask-sug").forEach(function(b){
+      b.addEventListener("click", function(){ askAI(b.getAttribute("data-q")); });
+    });
+    $("askClear").addEventListener("click", hideAI);
   })();
 
   /* ================= REELS ================= */
