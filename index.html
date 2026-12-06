@@ -44,12 +44,69 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
     {
       "@type": "WebSite",
       "name": "AnimeShon",
-      "url": "https://animeshonn.github.io/animeshon/"
+      "url": "https://animeshonn.github.io/animeshon/",
+      "description": "AnimeShon is a home for anime fans everywhere — daily anime facts, anime news, quizzes and long-form videos."
     },
     {
       "@type": "Organization",
       "name": "AnimeShon",
-      "url": "https://animeshonn.github.io/animeshon/"
+      "url": "https://animeshonn.github.io/animeshon/",
+      "description": "AnimeShon is a home for anime fans everywhere — daily anime facts, anime news, quizzes and long-form videos.",
+      "logo": "https://animeshonn.github.io/animeshon/logo.png",
+      "sameAs": ["https://www.youtube.com/@AnimeShonnn", "https://www.facebook.com/animeshonn"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is AnimeShon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AnimeShon is a home for anime fans all over the world — a daily dose of anime facts, anime news, quizzes, long-form videos and community. Every fact is sourced and every story is verified, spoiler-free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which anime film is the highest-grossing of all time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Demon Slayer: Infinity Castle, with $793 million worldwide — ahead of every Ghibli and shonen movie ever released."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When did Attack on Titan first air?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Attack on Titan first aired in 2013 — Season 1 premiered on April 7, 2013."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many episodes does Death Note have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Death Note anime has 37 episodes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who voices Monkey D. Luffy in One Piece?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mayumi Tanaka has voiced Luffy since 1999 — she also voices Krillin in Dragon Ball."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What was Yu-Gi-Oh! before it became a card game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A dark horror manga — in the first 59 chapters Yami Yugi challenged bullies and criminals to deadly Shadow Games. The card game was meant to be a one-off until fans demanded more of it."
+          }
+        }
+      ]
     },
     {
       "@type": "VideoObject",
@@ -1120,6 +1177,28 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
   @media (min-width:721px) and (max-width:1279px){
     html{scroll-padding-top:134px}
   }
+
+  /* ---------- SEO intro + FAQ ----------
+     Keyword-rich intro below the hero and the FAQ before About.
+     Both reuse the site palette so they follow light/dark automatically. */
+  .seo-intro{padding-top:28px;padding-bottom:4px}
+  .seo-lead{font-size:clamp(17px,2.2vw,20px);line-height:1.6;color:var(--ink2);max-width:52em;margin:0 0 28px;font-weight:500}
+  .seo-lead strong{color:var(--ink)}
+  .seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+  .seo-card{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--card-shadow)}
+  .seo-card h3{margin:0 0 8px;font-size:19px;line-height:1.3;color:var(--ink)}
+  .seo-card p{margin:0;color:var(--ink2);font-size:15px;line-height:1.6}
+  .faq-list{display:flex;flex-direction:column;gap:14px}
+  .faq-item{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--card-shadow)}
+  .faq-item h3{margin:0 0 7px;font-size:18px;line-height:1.35;color:var(--ink)}
+  .faq-item p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.6}
+  .facts-all-wrap{margin-top:18px;text-align:left}
+  .facts-all-link{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:16px;color:var(--coral);text-decoration:none;border:2px solid var(--coral);background:var(--surface);border-radius:999px;padding:10px 18px;min-height:44px;transition:background .15s ease,color .15s ease,transform .12s ease}
+  .facts-all-link:hover{background:var(--coral);color:#fff;transform:translateY(-1px)}
+  [data-theme="dark"] .facts-all-link{color:#F7E612;border-color:#F7E612}
+  [data-theme="dark"] .facts-all-link:hover{background:#F7E612;color:#241e02}
+  @media (max-width:900px){.seo-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.seo-grid{grid-template-columns:1fr}.seo-lead{font-size:16.5px}.faq-item{padding:16px}}
 </style>
 </head>
 <body>
@@ -1187,6 +1266,33 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
       </div>
     </div>
   </div>
+
+  <!-- ================= SEO INTRO ================= -->
+  <section class="seo-intro" id="intro" aria-label="About AnimeShon — anime facts, news and quizzes">
+    <div class="wrap">
+      <p class="seo-lead">AnimeShon is your daily dose of anime — mind-blowing anime facts, breaking anime news, anime quizzes, long-form videos and a worldwide community, all in one place. Every fact is sourced, every story is verified, spoiler-free.</p>
+      <div class="sec-head">
+        <div>
+          <h2>Your Home for <span class="hl">Anime Facts</span></h2>
+        </div>
+      </div>
+      <div class="sec-rule"></div>
+      <div class="seo-grid">
+        <article class="seo-card">
+          <h3>Mind-blowing anime facts</h3>
+          <p>Sourced facts about records, creators, behind-the-scenes stories and lore — from One Piece and Demon Slayer to Attack on Titan and Akira.</p>
+        </article>
+        <article class="seo-card">
+          <h3>Anime news, first</h3>
+          <p>Breaking series news — premieres, trailers, cast reveals and comebacks — with the full story and sources.</p>
+        </article>
+        <article class="seo-card">
+          <h3>Anime quizzes &amp; videos</h3>
+          <p>A new quiz every day plus long-form explained and making-of videos on YouTube.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= GLOBAL HITS ================= -->
   <section id="globalhits">
@@ -1500,6 +1606,7 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
       </div>
       <div class="fact-grid" id="factGrid"></div>
       <p class="poll-note" id="factCount" style="margin-top:14px"></p>
+      <p class="facts-all-wrap"><a class="facts-all-link" href="facts.html">See all anime facts →</a></p>
     </div>
   </section>
 
@@ -1726,6 +1833,45 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
       <h3 class="news-h">Series <span class="hl">News</span></h3>
       <p class="news-hint">Newest stories first — fresh news lands at the top. Tap any card to read the full story in a new tab, with the long-form YouTube video linked under the article when it is live.</p>
       <div class="upd-list" id="newsList" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Anime Facts — <span class="hl">Frequently Asked Questions</span></h2>
+          <p>Quick answers to the questions anime fans ask most — sourced, verified and spoiler-free.</p>
+        </div>
+      </div>
+      <div class="sec-rule"></div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>What is AnimeShon?</h3>
+          <p>AnimeShon is a home for anime fans all over the world — a daily dose of anime facts, anime news, quizzes, long-form videos and community. Every fact is sourced and every story is verified, spoiler-free.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Which anime film is the highest-grossing of all time?</h3>
+          <p>Demon Slayer: Infinity Castle, with $793 million worldwide — ahead of every Ghibli and shonen movie ever released.</p>
+        </article>
+        <article class="faq-item">
+          <h3>When did Attack on Titan first air?</h3>
+          <p>Attack on Titan first aired in 2013 — Season 1 premiered on April 7, 2013.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How many episodes does Death Note have?</h3>
+          <p>The Death Note anime has 37 episodes.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Who voices Monkey D. Luffy in One Piece?</h3>
+          <p>Mayumi Tanaka has voiced Luffy since 1999 — she also voices Krillin in Dragon Ball.</p>
+        </article>
+        <article class="faq-item">
+          <h3>What was Yu-Gi-Oh! before it became a card game?</h3>
+          <p>A dark horror manga — in the first 59 chapters Yami Yugi challenged bullies and criminals to deadly Shadow Games. The card game was meant to be a one-off until fans demanded more of it.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -3005,11 +3151,8 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
   function openArticle(item){
     var html = buildArticle(item);
     var win = null;
-    if (articleURL) { URL.revokeObjectURL(articleURL); articleURL = null; }
     try {
-      var blob = new Blob([html], {type:"text/html;charset=utf-8"});
-      articleURL = URL.createObjectURL(blob);
-      win = window.open(articleURL, "_blank");
+      win = window.open("news/" + item.id + ".html", "_blank");
     } catch(e) { win = null; }
     if (!win) showArticleOverlay(item, html);
   }
