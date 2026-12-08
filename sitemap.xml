@@ -7,24 +7,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://animeshonn.github.io/animeshon/news/lord-of-mysteries-season-2-faceless.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://animeshonn.github.io/animeshon/news/fledgling-demon-lord-starter-shop-january-4.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://animeshonn.github.io/animeshon/news/maiden-blood-first-trailer-april-2027.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://animeshonn.github.io/animeshon/news/black-clover-adramelech-first-look.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -69,6 +51,42 @@
   <url>
     <loc>https://animeshonn.github.io/animeshon/news/solo-leveling-beyond-the-system-movie.html</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/lord-of-mysteries-season-2-faceless.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/fledgling-demon-lord-starter-shop-january-4.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/maiden-blood-first-trailer-april-2027.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/gachiakuta-season-2-trailer-2027.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/bless-second-promo-video-january-8.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/cardfight-vanguard-veil-lift-january-9.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
