@@ -796,7 +796,21 @@ document.documentElement.setAttribute("data-theme",t);document.documentElement.s
      so questions added later inherit this automatically. Same fix as
      the fact spotlight covers. */
   .quiz-cover>img.quiz-bg{object-fit:cover;filter:blur(16px) brightness(.7) saturate(1.25);transform:scale(1.18)}
-  .quiz-cover>img.quiz-fg{ top:40px; bottom:auto; left:0; width:100%; height:calc(100% - 96px); object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+  /* The fg keeps an explicit height — height:calc(100% - 96px) sizes
+     the box to the clear zone between the brand bar (40px) and the
+     title band (56px). Do NOT switch this to top+bottom anchoring
+     with height:auto: for a replaced element (img) that resolves the
+     height from the intrinsic aspect ratio instead of stretching to
+     the anchored box, so the art overflows the banner and reads as a
+     centre-crop with heads and faces cut off. The .quiz-shell prefix
+     raises specificity well clear of the generic .cover>img
+     object-fit:cover rule, so the contain framing cannot lose the
+     cascade and silently revert to that centre-crop. */
+  .quiz-shell .quiz-cover>img.quiz-fg{top:40px;bottom:auto;left:0;right:auto;width:100%;height:calc(100% - 96px);object-fit:contain;object-position:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  /* Belt-and-braces for the same guarantee on the exact element the
+     quiz script swaps: an ID selector outranks every class rule in
+     the sheet, so #quizImg can never fall back to centre-crop. */
+  #quizImg{object-fit:contain;object-position:center}
   .quiz-about{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:2px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;letter-spacing:.4px;margin-bottom:12px;line-height:1.3}
   .quiz-about .dot-sep{width:7px;height:7px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink);flex:none}
   .quiz-about b{color:var(--ink)}
