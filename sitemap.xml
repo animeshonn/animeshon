@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://animeshonn.github.io/animeshon/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -289,8 +289,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://animeshonn.github.io/animeshon/news/sakamoto-days-season-2-second-trailer-january-18.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/world-trigger-reboot-october-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://animeshonn.github.io/animeshon/news/oblivion-battery-season-2-key-visual-april-2027.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://animeshonn.github.io/animeshon/facts.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
